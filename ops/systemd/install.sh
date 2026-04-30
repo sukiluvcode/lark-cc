@@ -28,6 +28,14 @@ if [ ! -f "$ENV_FILE" ]; then
   exit 1
 fi
 
+# Read CC_PROJECT_OPS from the env file — systemd disallows variables in the
+# first ExecStart= argument, so we bake the absolute path into the unit.
+CC_PROJECT_OPS="$(grep -E '^CC_PROJECT_OPS=' "$ENV_FILE" | tail -n1 | cut -d= -f2-)"
+if [ -z "$CC_PROJECT_OPS" ]; then
+  echo "ERROR: CC_PROJECT_OPS not set in $ENV_FILE"
+  exit 1
+fi
+
 mkdir -p "$DEST_DIR"
 
 # Static units (no substitution needed)
@@ -36,10 +44,12 @@ for unit in cc-channel-supervisor.timer cc-channel-rotate.timer; do
   echo "installed: $DEST_DIR/$unit"
 done
 
-# Service units — substitute __PROJECT_ENV_FILE__ with the absolute path.
-# Use | as sed separator since the path contains /.
+# Service units — substitute placeholders with absolute paths.
+# Use | as sed separator since the paths contain /.
 for unit in cc-channel-supervisor.service cc-channel-rotate.service; do
-  sed "s|__PROJECT_ENV_FILE__|$ENV_FILE|g" "$SRC_DIR/$unit" > "$DEST_DIR/$unit"
+  sed -e "s|__PROJECT_ENV_FILE__|$ENV_FILE|g" \
+      -e "s|__CC_PROJECT_OPS__|$CC_PROJECT_OPS|g" \
+      "$SRC_DIR/$unit" > "$DEST_DIR/$unit"
   chmod 0644 "$DEST_DIR/$unit"
   echo "installed (with env path baked in): $DEST_DIR/$unit"
 done

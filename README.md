@@ -1,9 +1,4 @@
----
-name: ClaudeConnectFeishuTest
-description: Test folder for trying Claude Connect integration with Feishu
----
-
-# ClaudeConnectFeishuTest
+# lark-cc
 
 Wires Claude Code into Feishu (Lark) IM as a bot named **Cc**. See [CLAUDE.md](./CLAUDE.md) for architecture and message-flow details.
 

@@ -22,3 +22,6 @@ node_modules/
 .vscode/
 .idea/
 *.swp
+
+# === Local-only README (keeps the original yaml-fronted version off the public repo) ===
+README.local.md

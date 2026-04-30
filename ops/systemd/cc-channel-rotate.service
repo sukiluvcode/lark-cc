@@ -4,4 +4,4 @@ Description=Claude Code Feishu channel daily rotate (summary + /clear)
 [Service]
 Type=oneshot
 EnvironmentFile=__PROJECT_ENV_FILE__
-ExecStart=${CC_PROJECT_OPS}/cc-channel-rotate.sh
+ExecStart=__CC_PROJECT_OPS__/cc-channel-rotate.sh
