@@ -1,0 +1,24 @@
+# cron-based fallback for hosts without systemd user instance (e.g. older WSL).
+# Install with:
+#     crontab -l 2>/dev/null > /tmp/cur && cat cc-channel.crontab.example >> /tmp/cur && crontab /tmp/cur
+# or just edit your existing crontab via `crontab -e` and paste these lines.
+#
+# Edit the four ABSOLUTE paths below for your machine. The PATH line MUST
+# include dirs where tmux, claude, and node live — cron's default PATH is
+# very minimal (typically just /usr/bin:/bin).
+
+# ---- env (cron reads `KEY=value` lines at the top of the crontab) ----
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+CC_PROJECT_DIR=/home/USER/path/to/ClaudeConnectFeishuTest
+CC_CLAUDE_BIN=/home/USER/.local/bin/claude
+CC_EXTRA_PATH=/usr/local/bin:/usr/bin:/home/USER/.nvm/versions/node/v24.14.1/bin:/home/USER/.local/bin
+CC_SKIP_PERMISSIONS=0
+CC_ROTATE_SUMMARY_WAIT=120
+
+# ---- jobs ----
+# every 5 min: idempotent supervisor (re-starts session if it crashed/exited)
+*/5 * * * * /home/USER/path/to/ClaudeConnectFeishuTest/ops/cc-channel-start.sh >> $HOME/.local/state/cc-channel-supervisor.log 2>&1
+
+# daily 04:00: summary-then-clear context rotate
+0 4 * * *   /home/USER/path/to/ClaudeConnectFeishuTest/ops/cc-channel-rotate.sh >> $HOME/.local/state/cc-channel-rotate.log 2>&1

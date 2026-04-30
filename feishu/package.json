@@ -1,0 +1,8 @@
+{
+  "name": "feishu-channel",
+  "version": "0.0.1",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

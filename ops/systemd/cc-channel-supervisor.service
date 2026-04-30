@@ -1,0 +1,11 @@
+[Unit]
+Description=Claude Code Feishu channel supervisor (idempotent start)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=__PROJECT_ENV_FILE__
+ExecStart=${CC_PROJECT_OPS}/cc-channel-start.sh
+
+# stdout/stderr go to journald: `journalctl --user -u cc-channel-supervisor`

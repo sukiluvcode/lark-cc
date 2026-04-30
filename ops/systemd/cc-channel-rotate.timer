@@ -1,0 +1,10 @@
+[Unit]
+Description=Rotate cc-channel context daily at 04:00 local time
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+Unit=cc-channel-rotate.service
+
+[Install]
+WantedBy=timers.target

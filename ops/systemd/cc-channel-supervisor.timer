@@ -1,0 +1,10 @@
+[Unit]
+Description=Run cc-channel supervisor every 5 minutes (re-spawns on crash)
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=5min
+Unit=cc-channel-supervisor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "feishu": {
+      "command": "bash",
+      "args": ["-c", "node ~/.claude/channels/feishu/channel.mjs"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# === Host-specific ops env (absolute paths to claude/project/node) ===
+# Single shared env file — sourced by both systemd EnvironmentFile= and the
+# launchd /bin/bash -c wrapper. Never check in — leaks the user's home dir
+# layout and which claude binary they're running.
+ops/cc-channel.env
+
+# === Feishu bootstrap state (claimed-owner open_id) ===
+# Identifies which Feishu user "owns" the bot on this host. Sensitive.
+.claude/feishu-bootstrap.json
+
+# === Logs ===
+*.log
+ops/logs/
+
+# === Node deps (defensive — none currently in repo) ===
+node_modules/
+
+# === macOS clutter ===
+.DS_Store
+
+# === Editor / OS ===
+.vscode/
+.idea/
+*.swp

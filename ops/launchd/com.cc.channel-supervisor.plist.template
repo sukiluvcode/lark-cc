@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  TEMPLATE — placeholders below are substituted by ops/launchd/install.sh.
+  Never edit the installed copy at ~/Library/LaunchAgents/ directly; edit
+  this file or ops/cc-channel.env, then re-run install.sh.
+
+  ProgramArguments uses /bin/bash -c so the env file (KEY=value, no quoting)
+  is sourced at run time and expanded by the shell — launchd itself does not
+  expand ${VAR} or $HOME in any plist key.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.cc.channel-supervisor</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>set -a; source "__ENV_FILE__"; set +a; exec "$CC_PROJECT_OPS/cc-channel-start.sh"</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>300</integer>
+  <key>StandardOutPath</key>
+  <string>__LOG_DIR__/cc-channel-supervisor.log</string>
+  <key>StandardErrorPath</key>
+  <string>__LOG_DIR__/cc-channel-supervisor.log</string>
+</dict>
+</plist>

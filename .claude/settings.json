@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__feishu__reply",
+      "mcp__feishu__bootstrap_complete"
+    ]
+  }
+}
